@@ -105,7 +105,8 @@ namespace Longhorn.ResourceReader.Tests
             ManifestResource payload = assembly.Resources.FirstOrDefault(r => r.Name.EndsWith("TestPayload.txt", StringComparison.Ordinal));
             AssertTrue(payload != null, "embedded TestPayload.txt not found");
             AssertTrue(payload.Data != null, "TestPayload.txt has no data");
-            AssertEqual("Longhorn ResourceReader test payload.\n", Encoding.UTF8.GetString(payload.Data), "payload text");
+            string text = Encoding.UTF8.GetString(payload.Data).Replace("\r\n", "\n");
+            AssertEqual("Longhorn ResourceReader test payload.\n", text, "payload text");
         }
 
         private static void TestFacade()
