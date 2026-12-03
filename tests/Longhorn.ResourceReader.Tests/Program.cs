@@ -118,7 +118,8 @@ namespace Longhorn.ResourceReader.Tests
 
         private static void TestFacadeExtract()
         {
-            string directory = Path.Combine(Path.GetTempPath(), "LonghornResourceReaderTests_" + Guid.NewGuid().ToString("N"));
+            string directory = Path.Combine(AppDomain.CurrentDomain.BaseDirectory,
+                "LonghornResourceReaderTests_" + Guid.NewGuid().ToString("N"));
             try
             {
                 ExtractionSummary summary = LonghornResourceReader.Extract(
