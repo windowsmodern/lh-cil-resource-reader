@@ -1,0 +1,60 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>Longhorn.ResourceReader.ILSpy.Plugin</AssemblyName>
+    <RootNamespace>Longhorn.ResourceReader.ILSpy</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <ILSpyDir Condition="'$(ILSpyDir)' == ''">$(MSBuildThisFileDirectory)refs</ILSpyDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="LonghornResourceNodeFactory.cs" />
+    <Compile Include="LonghornResourceSetNode.cs" />
+    <Compile Include="..\..\src\Longhorn.ResourceReader\Resources\ResourceSet.cs" Link="Core\ResourceSet.cs" />
+    <Compile Include="..\..\src\Longhorn.ResourceReader\Resources\ResourceSetReader.cs" Link="Core\ResourceSetReader.cs" />
+    <Compile Include="..\..\src\Longhorn.ResourceReader\Nrbf\NrbfModel.cs" Link="Core\NrbfModel.cs" />
+    <Compile Include="..\..\src\Longhorn.ResourceReader\Nrbf\NrbfReader.cs" Link="Core\NrbfReader.cs" />
+    <Compile Include="..\..\src\Longhorn.ResourceReader\Nrbf\MemoryStreamExtractor.cs" Link="Core\MemoryStreamExtractor.cs" />
+    <Compile Include="..\..\src\Longhorn.ResourceReader\Util\ByteReader.cs" Link="Core\ByteReader.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="ILSpy">
+      <HintPath>$(ILSpyDir)\ILSpy.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="ICSharpCode.Decompiler">
+      <HintPath>$(ILSpyDir)\ICSharpCode.Decompiler.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="ICSharpCode.ILSpyX">
+      <HintPath>$(ILSpyDir)\ICSharpCode.ILSpyX.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="ICSharpCode.AvalonEdit">
+      <HintPath>$(ILSpyDir)\ICSharpCode.AvalonEdit.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System.Composition.AttributedModel">
+      <HintPath>$(ILSpyDir)\System.Composition.AttributedModel.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="TomsToolbox.Wpf">
+      <HintPath>$(ILSpyDir)\TomsToolbox.Wpf.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="TomsToolbox.Composition">
+      <HintPath>$(ILSpyDir)\TomsToolbox.Composition.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="TomsToolbox.Wpf.Composition">
+      <HintPath>$(ILSpyDir)\TomsToolbox.Wpf.Composition.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>
+

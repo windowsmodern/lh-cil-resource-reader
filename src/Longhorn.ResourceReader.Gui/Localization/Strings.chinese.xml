@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppTitle" xml:space="preserve"><value>Longhorn 资源读取器</value></data>
+  <data name="MenuFile" xml:space="preserve"><value>文件(&amp;F)</value></data>
+  <data name="MenuOpenAssembly" xml:space="preserve"><value>打开程序集(&amp;O)...</value></data>
+  <data name="MenuClear" xml:space="preserve"><value>清除(&amp;C)</value></data>
+  <data name="MenuExit" xml:space="preserve"><value>退出(&amp;X)</value></data>
+  <data name="MenuActions" xml:space="preserve"><value>操作(&amp;A)</value></data>
+  <data name="MenuExtractAll" xml:space="preserve"><value>全部提取(&amp;E)...</value></data>
+  <data name="MenuHelp" xml:space="preserve"><value>帮助(&amp;H)</value></data>
+  <data name="MenuAbout" xml:space="preserve"><value>关于(&amp;A)</value></data>
+  <data name="ToolbarOpen" xml:space="preserve"><value>打开</value></data>
+  <data name="ToolbarExtractAll" xml:space="preserve"><value>全部提取</value></data>
+  <data name="ToolbarHint" xml:space="preserve"><value>请选择一个程序集、资源集或资源。</value></data>
+  <data name="TabText" xml:space="preserve"><value>文本</value></data>
+  <data name="TabImage" xml:space="preserve"><value>图像</value></data>
+  <data name="TabHex" xml:space="preserve"><value>十六进制</value></data>
+  <data name="StatusReady" xml:space="preserve"><value>就绪。</value></data>
+  <data name="StatusLoaded" xml:space="preserve"><value>已加载 {0}（{1} 个清单资源）。</value></data>
+  <data name="StatusExtracted" xml:space="preserve"><value>已提取到 {0}</value></data>
+  <data name="DialogOpenTitle" xml:space="preserve"><value>打开托管程序集</value></data>
+  <data name="DialogOpenFilter" xml:space="preserve"><value>托管程序集 (*.dll;*.exe)|*.dll;*.exe|所有文件 (*.*)|*.*</value></data>
+  <data name="DialogOpenFailed" xml:space="preserve"><value>打开失败</value></data>
+  <data name="DialogNothingTitle" xml:space="preserve"><value>没有可提取的内容</value></data>
+  <data name="DialogNothingText" xml:space="preserve"><value>请先打开至少一个托管程序集。</value></data>
+  <data name="DialogOutputTitle" xml:space="preserve"><value>选择输出目录</value></data>
+  <data name="DialogExtractionComplete" xml:space="preserve"><value>提取完成</value></data>
+  <data name="DialogExtractionFailed" xml:space="preserve"><value>提取失败</value></data>
+  <data name="AboutTitle" xml:space="preserve"><value>关于</value></data>
+  <data name="AboutText" xml:space="preserve"><value>Longhorn 资源读取器
+
+读取 .resources v1/v2 与 Longhorn BAML/ImageData 资源，
+不加载程序集，也不执行 BinaryFormatter。
+
+目标框架：.NET Framework 4.0 / C# 6.0</value></data>
+  <data name="AssemblyLabel" xml:space="preserve"><value>程序集</value></data>
+  <data name="PathLabel" xml:space="preserve"><value>路径</value></data>
+  <data name="ManifestResourcesLabel" xml:space="preserve"><value>清单资源</value></data>
+  <data name="ResourceSetsLabel" xml:space="preserve"><value>.resources 资源集</value></data>
+  <data name="DirectEmbeddedLabel" xml:space="preserve"><value>直接嵌入</value></data>
+  <data name="WarningLabel" xml:space="preserve"><value>警告</value></data>
+  <data name="ResourceSetLabel" xml:space="preserve"><value>资源集</value></data>
+  <data name="FormatLabel" xml:space="preserve"><value>格式</value></data>
+  <data name="EntriesLabel" xml:space="preserve"><value>条目</value></data>
+  <data name="ReaderLabel" xml:space="preserve"><value>读取器</value></data>
+  <data name="ResourceSetTypeLabel" xml:space="preserve"><value>资源集类型</value></data>
+  <data name="TypeTableLabel" xml:space="preserve"><value>类型表</value></data>
+  <data name="KeyLabel" xml:space="preserve"><value>键</value></data>
+  <data name="TypeLabel" xml:space="preserve"><value>类型</value></data>
+  <data name="KindLabel" xml:space="preserve"><value>种类</value></data>
+  <data name="SizeLabel" xml:space="preserve"><value>大小</value></data>
+  <data name="Sha256Label" xml:space="preserve"><value>SHA-256</value></data>
+  <data name="MimeLabel" xml:space="preserve"><value>MIME</value></data>
+  <data name="MimeSourceLabel" xml:space="preserve"><value>MIME 来源</value></data>
+  <data name="TruncatedNote" xml:space="preserve"><value>注意：值已按安全上限截断。</value></data>
+  <data name="EmbeddedResourceLabel" xml:space="preserve"><value>嵌入资源</value></data>
+  <data name="ImplementationLabel" xml:space="preserve"><value>实现</value></data>
+  <data name="NoDataText" xml:space="preserve"><value>[无数据]</value></data>
+  <data name="ParseErrorText" xml:space="preserve"><value>[解析错误：{0}]</value></data>
+  <data name="NoManagedResources" xml:space="preserve"><value>（无托管资源）</value></data>
+  <data name="ResourceSetNode" xml:space="preserve"><value>{0}（v{1}，{2} 个条目）</value></data>
+  <data name="DirectResourceNode" xml:space="preserve"><value>{0}（嵌入，{1} 字节）</value></data>
+  <data name="KindString" xml:space="preserve"><value>字符串</value></data>
+  <data name="KindNull" xml:space="preserve"><value>空</value></data>
+  <data name="KindPrimitive" xml:space="preserve"><value>基元</value></data>
+  <data name="KindBytes" xml:space="preserve"><value>字节</value></data>
+  <data name="KindMemoryStream" xml:space="preserve"><value>内存流</value></data>
+  <data name="KindBaml" xml:space="preserve"><value>BAML</value></data>
+  <data name="KindImage" xml:space="preserve"><value>图像</value></data>
+  <data name="KindUnknown" xml:space="preserve"><value>未知</value></data>
+  <data name="MimeSourceSniff" xml:space="preserve"><value>Windows 内容嗅探</value></data>
+  <data name="MimeSourceExtension" xml:space="preserve"><value>Windows 扩展名映射</value></data>
+  <data name="MimeSourceMagic" xml:space="preserve"><value>魔数字节</value></data>
+  <data name="MimeSourceResource" xml:space="preserve"><value>资源类型</value></data>
+  <data name="MimeSourceUnknown" xml:space="preserve"><value>未知</value></data>
+  <data name="SummaryFormat" xml:space="preserve"><value>程序集={0} 资源集={1} 条目={2} 字符串={3} BAML={4} 图像数据={5} 内存流={6} 字节={7} 基元={8} 未知={9} 失败={10} 文件={11}</value></data>
+  <data name="SummaryTitle" xml:space="preserve"><value>汇总</value></data>
+  <data name="NoneText" xml:space="preserve"><value>（无）</value></data>
+  <data name="SizeBytes" xml:space="preserve"><value>{0} 字节</value></data>
+  <data name="MoreBytesText" xml:space="preserve"><value>……（还有 {0} 字节）</value></data>
+  <data name="EmbeddedValue" xml:space="preserve"><value>已嵌入</value></data>
+  <data name="MenuSaveAs" xml:space="preserve"><value>另存为(&amp;S)...</value></data>
+  <data name="MenuExportSet" xml:space="preserve"><value>导出资源集(&amp;E)...</value></data>
+  <data name="MenuExportAssembly" xml:space="preserve"><value>导出程序集(&amp;E)...</value></data>
+  <data name="MenuRemoveAssembly" xml:space="preserve"><value>移除程序集(&amp;R)</value></data>
+  <data name="MenuCopyKey" xml:space="preserve"><value>复制键(&amp;K)</value></data>
+  <data name="MenuCopyName" xml:space="preserve"><value>复制名称(&amp;N)</value></data>
+  <data name="MenuCopyPath" xml:space="preserve"><value>复制路径(&amp;P)</value></data>
+  <data name="MenuCopySha256" xml:space="preserve"><value>复制 SHA-256</value></data>
+  <data name="DialogSaveTitle" xml:space="preserve"><value>保存资源</value></data>
+  <data name="DialogSaveFilter" xml:space="preserve"><value>所有文件 (*.*)|*.*</value></data>
+  <data name="DialogExportSetComplete" xml:space="preserve"><value>资源集已导出</value></data>
+  <data name="DialogExportFailed" xml:space="preserve"><value>导出失败</value></data>
+  <data name="StatusSaved" xml:space="preserve"><value>已保存 {0}</value></data>
+  <data name="StatusRemoved" xml:space="preserve"><value>已移除 {0}</value></data>
+  <data name="ExportSetSummary" xml:space="preserve"><value>已导出 {0} 个条目到 {1}</value></data>
+</root>

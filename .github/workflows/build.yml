@@ -1,0 +1,56 @@
+name: build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install .NET Framework 4.0 Developer Pack
+        shell: pwsh
+        run: |
+          choco install netfx-4.0-devpack -y --no-progress
+          $ref = "${env:ProgramFiles(x86)}\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.0"
+          if (!(Test-Path "$ref\mscorlib.dll")) {
+            throw ".NET Framework 4.0 reference assemblies are missing: $ref"
+          }
+
+      - name: Add MSBuild to PATH
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build VS2015 / C# 6 / .NET 4.0 solution
+        shell: pwsh
+        run: msbuild ResourceReader.sln /t:Rebuild /p:Configuration=Release /v:minimal
+
+      - name: Run tests
+        shell: pwsh
+        run: .\tests\Longhorn.ResourceReader.Tests\bin\Release\ResourceReader.Tests.exe
+
+      - name: Setup .NET 10 for ILSpy plugin
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Build ILSpy plugin
+        shell: pwsh
+        run: dotnet build .\plugin\Longhorn.ResourceReader.ILSpy\Longhorn.ResourceReader.ILSpy.csproj -c Release
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: lh-cil-resource-reader
+          path: |
+            src/Longhorn.ResourceReader/bin/Release/Longhorn.ResourceReader.dll
+            src/Longhorn.ResourceReader.Cli/bin/Release/ResourceReader.Cli.exe
+            src/Longhorn.ResourceReader.Gui/bin/Release/ResourceReader.Gui.exe
+            plugin/Longhorn.ResourceReader.ILSpy/bin/Release/Longhorn.ResourceReader.ILSpy.Plugin.dll
