@@ -16,21 +16,27 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install .NET Framework 4.0 Developer Pack
+      - name: Restore .NET Framework 4.0 reference assemblies
         shell: pwsh
         run: |
-          choco install netfx-4.0-devpack -y --no-progress
-          $ref = "${env:ProgramFiles(x86)}\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.0"
-          if (!(Test-Path "$ref\mscorlib.dll")) {
-            throw ".NET Framework 4.0 reference assemblies are missing: $ref"
+          nuget install Microsoft.NETFramework.ReferenceAssemblies.net40 `
+            -Version 1.0.3 `
+            -OutputDirectory "$env:GITHUB_WORKSPACE\packages" `
+            -NonInteractive
+          $ref = "$env:GITHUB_WORKSPACE\packages\Microsoft.NETFramework.ReferenceAssemblies.net40.1.0.3\build"
+          if (!(Test-Path "$ref\.NETFramework\v4.0\mscorlib.dll")) {
+            throw "NET 4.0 reference assemblies were not restored: $ref"
           }
+          "NET40_REF=$ref" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
 
       - name: Add MSBuild to PATH
         uses: microsoft/setup-msbuild@v2
 
       - name: Build VS2015 / C# 6 / .NET 4.0 solution
         shell: pwsh
-        run: msbuild ResourceReader.sln /t:Rebuild /p:Configuration=Release /v:minimal
+        run: |
+          msbuild ResourceReader.sln /t:Rebuild /p:Configuration=Release `
+            /p:TargetFrameworkRootPath="$env:NET40_REF" /v:minimal
 
       - name: Run tests
         shell: pwsh
