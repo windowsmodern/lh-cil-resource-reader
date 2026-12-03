@@ -3,11 +3,12 @@ name: build
 on:
   push:
     branches: [ main ]
+    tags: [ 'v*' ]
   pull_request:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -61,6 +62,12 @@ jobs:
         shell: pwsh
         run: dotnet build .\plugin\Longhorn.ResourceReader.ILSpy\Longhorn.ResourceReader.ILSpy.csproj -c Release
 
+      - name: Package release zip
+        shell: pwsh
+        run: |
+          $version = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME } else { 'dev' }
+          .\package-release.ps1 -Version $version
+
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -70,3 +77,13 @@ jobs:
             src/Longhorn.ResourceReader.Cli/bin/Release/ResourceReader.Cli.exe
             src/Longhorn.ResourceReader.Gui/bin/Release/ResourceReader.Gui.exe
             plugin/Longhorn.ResourceReader.ILSpy/bin/Release/Longhorn.ResourceReader.ILSpy.Plugin.dll
+            dist/*.zip
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $zip = (Get-ChildItem dist\*.zip | Select-Object -First 1).FullName
+          gh release create $env:GITHUB_REF_NAME $zip --title $env:GITHUB_REF_NAME --generate-notes
