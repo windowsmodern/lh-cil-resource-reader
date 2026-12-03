@@ -40,7 +40,17 @@ jobs:
 
       - name: Run tests
         shell: pwsh
-        run: .\tests\Longhorn.ResourceReader.Tests\bin\Release\ResourceReader.Tests.exe
+        run: |
+          & .\tests\Longhorn.ResourceReader.Tests\bin\Release\ResourceReader.Tests.exe 2>&1 |
+            Tee-Object -FilePath test-output.txt
+          exit $LASTEXITCODE
+
+      - name: Upload test log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-output
+          path: test-output.txt
 
       - name: Setup .NET 10 for ILSpy plugin
         uses: actions/setup-dotnet@v4
