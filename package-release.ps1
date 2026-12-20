@@ -1,13 +1,13 @@
 param(
     [string]$Configuration = 'Release',
-    [string]$Version = '1.0.0',
+    [string]$Version = '1.0.1',
     [string]$OutputDirectory = (Join-Path $PSScriptRoot 'dist')
 )
 
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $safeVersion = ($Version -replace '[^A-Za-z0-9._-]', '_')
-if ([string]::IsNullOrWhiteSpace($safeVersion)) { $safeVersion = '1.0.0' }
+if ([string]::IsNullOrWhiteSpace($safeVersion)) { $safeVersion = '1.0.1' }
 
 $binRoot = Join-Path $root "src\Longhorn.ResourceReader\bin\$Configuration"
 $cliRoot = Join-Path $root "src\Longhorn.ResourceReader.Cli\bin\$Configuration"

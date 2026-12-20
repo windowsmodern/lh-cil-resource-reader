@@ -10,6 +10,7 @@
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Version>1.0.1</Version>
     <ILSpyDir Condition="'$(ILSpyDir)' == ''">$(MSBuildThisFileDirectory)refs</ILSpyDir>
   </PropertyGroup>
   <ItemGroup>
